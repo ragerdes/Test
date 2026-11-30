@@ -126,4 +126,9 @@ Stand jeder Stufe jederzeit reproduzierbar (z. B. für den Wochenbericht).
 - **Phase 1 ist in diesem Branch umgesetzt:** `tischlerei.workflows.angebot`
   (LLM-Extraktion der Anforderungen → regelbasierte Kalkulation → Angebotstext),
   plus Datenmodelle in `tischlerei.modelle` und Richtwerte in `tischlerei.kalkulation`.
-- Danach Phase 2 starten: parametrischer Korpus → 2D-Zeichnung mit Schriftfeld.
+- **Phase 2 ist in diesem Branch umgesetzt:** `tischlerei.workflows.zeichnung` +
+  `tischlerei.modell3d` – parametrischer Korpus (Schrank/Regal) als STL (3D) und
+  A3-Zeichnungsblatt mit Frontansicht/Grundriss/Seitenansicht + Schriftfeld als
+  DXF/SVG (Modul `tischlerei.zeichnung` aus PR #1 übernommen). Demo:
+  `PYTHONPATH=src python -m tischlerei.modell3d`.
+- Danach Phase 3 starten: Stückliste/Schnittliste + CNC-Daten aus dem Modell.
