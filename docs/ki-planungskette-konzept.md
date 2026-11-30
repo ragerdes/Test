@@ -120,8 +120,10 @@ Stand jeder Stufe jederzeit reproduzierbar (z. B. für den Wochenbericht).
 - **Toleranzen & Normen:** Passungen, Kantenband, Beschläge brauchen eine
   eigene Regelbasis (Material-/Maschinendatenbank).
 
-## 8. Nächste Schritte
+## 8. Stand & nächste Schritte
 
 - Dieses Konzept in PR reviewen.
-- Danach Phase 1 starten: `tischlerei.workflows.angebot` als neuer Workflow
-  im bestehenden Worker-Muster.
+- **Phase 1 ist in diesem Branch umgesetzt:** `tischlerei.workflows.angebot`
+  (LLM-Extraktion der Anforderungen → regelbasierte Kalkulation → Angebotstext),
+  plus Datenmodelle in `tischlerei.modelle` und Richtwerte in `tischlerei.kalkulation`.
+- Danach Phase 2 starten: parametrischer Korpus → 2D-Zeichnung mit Schriftfeld.
