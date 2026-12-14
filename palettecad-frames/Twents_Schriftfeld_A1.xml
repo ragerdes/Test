@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<!--
+  PaletteCAD parametrischer Zeichnungsrahmen mit Twents-Schriftfeld
+  (generiert aus Screenshot: Twents Objekteinrichtungen, Glasmuseum Lette)
+  Ablage in PaletteCAD:  PaletteCAD\Dat\Frames\Twents_Schriftfeld_A1.xml
+  Schema laut offizieller Hilfe "Parametrische Zeichnungsrahmen":
+  <Frame><Layout><Element><Attribute>...<Daten>...</Element></Layout></Frame>
+  Masse in mm, Ursprung links oben, Dezimaltrenner = Punkt,
+  Textvariablen in %...% (z. B. %DATE%, %SCALE%, Projektvariablen aus Datei/Informationen/Projektdaten)
+-->
+<Frame>
+<Layout>
+  <!-- ===== Stile ===== -->
+  <Element><Attribute>Name</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Name</Attribute><Daten>Medium</Daten></Element>
+  <Element><Attribute>Name</Attribute><Daten>Label</Daten></Element>
+  <Element><Attribute>Name</Attribute><Daten>Value</Daten></Element>
+  <Element><Attribute>Name</Attribute><Daten>Header</Daten></Element>
+
+  <Element>
+    <Attribute>Type</Attribute><Daten>LINESTYLE</Daten>
+    <Attribute>Name</Attribute><Daten>Thin</Daten>
+    <Attribute>Width</Attribute><Daten>0.2</Daten>
+    <Attribute>Color</Attribute><Daten>0, 0, 0</Daten>
+    <Attribute>Style</Attribute><Daten>SOLID</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>LINESTYLE</Daten>
+    <Attribute>Name</Attribute><Daten>Medium</Daten>
+    <Attribute>Width</Attribute><Daten>0.5</Daten>
+    <Attribute>Color</Attribute><Daten>0, 0, 0</Daten>
+    <Attribute>Style</Attribute><Daten>SOLID</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXTSTYLE</Daten>
+    <Attribute>Name</Attribute><Daten>Label</Daten>
+    <Attribute>Height</Attribute><Daten>7</Daten>
+    <Attribute>Font</Attribute><Daten>Arial</Daten>
+    <Attribute>Bold</Attribute><Daten>TRUE</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXTSTYLE</Daten>
+    <Attribute>Name</Attribute><Daten>Value</Daten>
+    <Attribute>Height</Attribute><Daten>9</Daten>
+    <Attribute>Font</Attribute><Daten>Arial</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXTSTYLE</Daten>
+    <Attribute>Name</Attribute><Daten>Header</Daten>
+    <Attribute>Height</Attribute><Daten>10</Daten>
+    <Attribute>Font</Attribute><Daten>Arial</Daten>
+    <Attribute>Bold</Attribute><Daten>TRUE</Daten>
+  </Element>
+
+  <!-- ===== Eigene Variablen (Rahmenberechnung, parametrisch) ===== -->
+  <Element><Attribute>Type</Attribute><Daten>VARIABLE</Daten><Attribute>Name</Attribute><Daten>Margin</Daten><Attribute>Value</Attribute><Daten>10</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>VARIABLE</Daten><Attribute>Name</Attribute><Daten>BlockW</Daten><Attribute>Value</Attribute><Daten>180</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>VARIABLE</Daten><Attribute>Name</Attribute><Daten>BlockH</Daten><Attribute>Value</Attribute><Daten>64</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>VARIABLE</Daten><Attribute>Name</Attribute><Daten>CellH</Daten><Attribute>Value</Attribute><Daten>8</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>VARIABLE</Daten><Attribute>Name</Attribute><Daten>BX</Daten><Attribute>Value</Attribute><Daten>PrintRight - Margin - BlockW</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>VARIABLE</Daten><Attribute>Name</Attribute><Daten>BY</Daten><Attribute>Value</Attribute><Daten>PrintBottom - Margin - BlockH</Daten></Element>
+
+  <!-- ===== Aussenrahmen des Blatts ===== -->
+  <Element>
+    <Attribute>Type</Attribute><Daten>RECT</Daten>
+    <Attribute>Start</Attribute><Daten>Margin, Margin</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin, PrintBottom - Margin</Daten>
+    <Attribute>Style</Attribute><Daten>Medium</Daten>
+  </Element>
+
+  <!-- ===== Schriftfeld (Titelblock) rechts unten ===== -->
+  <Element>
+    <Attribute>Type</Attribute><Daten>RECT</Daten>
+    <Attribute>Start</Attribute><Daten>BX, BY</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin, PrintBottom - Margin</Daten>
+    <Attribute>Style</Attribute><Daten>Medium</Daten>
+  </Element>
+
+  <!-- Kopfzeile: Firmenname -->
+  <Element>
+    <Attribute>Type</Attribute><Daten>LINE</Daten>
+    <Attribute>Start</Attribute><Daten>BX, BY + CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin, BY + CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Thin</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Header</Daten>
+    <Attribute>Align</Attribute><Daten>LEFT</Daten>
+    <Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>%FIRMENNAME%  -  %FIRMENPLZORT%</Daten>
+  </Element>
+
+  <!-- Zeile 2: Projekt | Auftrag Nr. -->
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX, BY + 2*CellH</Daten><Attribute>End</Attribute><Daten>PrintRight - Margin, BY + 2*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + BlockW/2, BY + CellH</Daten><Attribute>End</Attribute><Daten>BX + BlockW/2, BY + 2*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + CellH</Daten>
+    <Attribute>End</Attribute><Daten>BX + BlockW/2 - 2, BY + 2*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Projekt: %PROJEKTNAME%</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + BlockW/2 + 2, BY + CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + 2*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Auftrag Nr.: %AUFTRAGSNR%</Daten>
+  </Element>
+
+  <!-- Zeile 3: Planinhalt | Massstab -->
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX, BY + 3*CellH</Daten><Attribute>End</Attribute><Daten>PrintRight - Margin, BY + 3*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + BlockW/2, BY + 2*CellH</Daten><Attribute>End</Attribute><Daten>BX + BlockW/2, BY + 3*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + 2*CellH</Daten>
+    <Attribute>End</Attribute><Daten>BX + BlockW/2 - 2, BY + 3*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Planinhalt: %PLANINHALT%</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + BlockW/2 + 2, BY + 2*CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + 3*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Maßst.: %SCALE%</Daten>
+  </Element>
+
+  <!-- Zeile 4: Datum | Blatt Nr. -->
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX, BY + 4*CellH</Daten><Attribute>End</Attribute><Daten>PrintRight - Margin, BY + 4*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + BlockW/2, BY + 3*CellH</Daten><Attribute>End</Attribute><Daten>BX + BlockW/2, BY + 4*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + 3*CellH</Daten>
+    <Attribute>End</Attribute><Daten>BX + BlockW/2 - 2, BY + 4*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Datum: %DATE%</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + BlockW/2 + 2, BY + 3*CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + 4*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Blatt Nr.: %PAGENAME%</Daten>
+  </Element>
+
+  <!-- Zeile 5: gez. | Format -->
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX, BY + 5*CellH</Daten><Attribute>End</Attribute><Daten>PrintRight - Margin, BY + 5*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + BlockW/2, BY + 4*CellH</Daten><Attribute>End</Attribute><Daten>BX + BlockW/2, BY + 5*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + 4*CellH</Daten>
+    <Attribute>End</Attribute><Daten>BX + BlockW/2 - 2, BY + 5*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>gez.: %USERNAME1%</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + BlockW/2 + 2, BY + 4*CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + 5*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Format: A1</Daten>
+  </Element>
+
+  <!-- Zeile 6: Aenderungstabelle (Index | Datum | Aenderung | gez.) -->
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX, BY + 6*CellH</Daten><Attribute>End</Attribute><Daten>PrintRight - Margin, BY + 6*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + 12, BY + 5*CellH</Daten><Attribute>End</Attribute><Daten>BX + 12, BY + 6*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + 32, BY + 5*CellH</Daten><Attribute>End</Attribute><Daten>BX + 32, BY + 6*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element><Attribute>Type</Attribute><Daten>LINE</Daten><Attribute>Start</Attribute><Daten>BX + BlockW - 24, BY + 5*CellH</Daten><Attribute>End</Attribute><Daten>BX + BlockW - 24, BY + 6*CellH</Daten><Attribute>Style</Attribute><Daten>Thin</Daten></Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + 5*CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + 6*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Label</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>Index\tDatum\tÄnderung\tgez.</Daten>
+  </Element>
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + 6*CellH - 4</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, BY + 6*CellH</Daten>
+    <Attribute>Style</Attribute><Daten>Value</Daten><Attribute>Singleline</Attribute><Daten>TRUE</Daten>
+    <Attribute>Line</Attribute><Daten>%REV_INDEX%\t%REV_DATUM%\t%REV_TEXT%\t%REV_GEZ%</Daten>
+  </Element>
+
+  <!-- Zeile 7: Fusszeile Firmenkontakt -->
+  <Element>
+    <Attribute>Type</Attribute><Daten>TEXT</Daten>
+    <Attribute>Start</Attribute><Daten>BX + 2, BY + 6*CellH</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin - 2, PrintBottom - Margin</Daten>
+    <Attribute>Style</Attribute><Daten>Label</Daten>
+    <Attribute>Line</Attribute><Daten>%FIRMENNAME%, %FIRMENSTRASSE%, %FIRMENPLZORT% | Tel.: %FIRMEN_TEL% | Fax: %FIRMEN_FAX% | %FIRMEN_MAIL%</Daten>
+  </Element>
+
+  <!-- ===== Zeichenflaeche begrenzen (CLIPRECT: Blatt minus Schriftfeld) ===== -->
+  <Element>
+    <Attribute>Type</Attribute><Daten>CLIPRECT</Daten>
+    <Attribute>Start</Attribute><Daten>Margin, Margin</Daten>
+    <Attribute>End</Attribute><Daten>PrintRight - Margin, BY - 2</Daten>
+  </Element>
+</Layout>
+</Frame>
