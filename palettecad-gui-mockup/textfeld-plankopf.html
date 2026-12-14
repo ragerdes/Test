@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PaletteCAD Textfeld „Plankopf" (aus Screenshot generiert)</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#666; padding:20px; }
+  .sheet { background:#fff; color:#000; width:1000px; margin:0 auto; padding:24px 32px; box-shadow:0 4px 16px rgba(0,0,0,.4); }
+  h1 { font-size:16px; margin-bottom:12px; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid #000; padding:4px 8px; font-size:13px; vertical-align:top; }
+  .head td { height:26px; }
+  .lbl { font-weight:bold; width:110px; background:#f2f2f2; }
+  .var { color:#0057b8; font-family:Consolas, monospace; }
+  .rev th { background:#e8e8e8; }
+  .footer { margin-top:14px; font-size:12px; border-top:2px solid #000; padding-top:6px; display:flex; justify-content:space-between; }
+  .note { font-size:11px; color:#555; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Textfeld „Plankopf" — PaletteCAD (Vorlage aus Screenshot Twents Objekteinrichtungen)</h1>
+
+  <table class="head">
+    <tr><td class="lbl">Projekt:</td><td><span class="var">$PROJECT_NAME$</span></td>
+        <td class="lbl">Auftrag Nr.:</td><td><span class="var">$ORDER_NO$</span></td></tr>
+    <tr><td class="lbl">Planinhalt:</td><td><span class="var">$PLAN_CONTENT$</span></td>
+        <td class="lbl">Maßstab:</td><td><span class="var">$SCALE$</span> (z. B. 1:100)</td></tr>
+    <tr><td class="lbl">Datum:</td><td><span class="var">$DATE$</span></td>
+        <td class="lbl">Blatt Nr.:</td><td><span class="var">$SHEET_NO$</span> (z. B. 1/1)</td></tr>
+    <tr><td class="lbl">gez.:</td><td><span class="var">$DRAWN_BY$</span></td>
+        <td class="lbl">Format:</td><td><span class="var">$FORMAT$</span> (z. B. A1)</td></tr>
+  </table>
+
+  <h1 style="margin-top:14px;">Änderungen</h1>
+  <table class="rev">
+    <tr><th style="width:60px;">Index</th><th style="width:110px;">Datum</th><th>Änderung</th><th style="width:80px;">gez.</th></tr>
+    <tr><td><span class="var">$REV_INDEX$</span></td><td><span class="var">$REV_DATE$</span></td><td><span class="var">$REV_TEXT$</span></td><td><span class="var">$REV_BY$</span></td></tr>
+  </table>
+
+  <div class="footer">
+    <div>
+      <strong><span class="var">$COMPANY_NAME$</span></strong><br>
+      <span class="var">$COMPANY_STREET$</span><br>
+      Tel.: <span class="var">$COMPANY_PHONE$</span> &nbsp; Fax: <span class="var">$COMPANY_FAX$</span><br>
+      E-Mail: <span class="var">$COMPANY_MAIL$</span>
+    </div>
+    <div>Plankopf — PaletteCAD Textfeld (Mockup)</div>
+  </div>
+
+  <p class="note">Variablen-Platzhalter (blau) in PaletteCAD durch echte Variablen/Firmendaten ersetzen
+  (Programmeinstellungen &gt; Eingabe/Ausgabe &gt; Firmendaten bzw. Exposé-Variablen). Layout 1:1 aus Screenshot übernommen.</p>
+</div>
+</body>
+</html>

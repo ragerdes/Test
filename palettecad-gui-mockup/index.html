@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PaletteCAD GUI-Mockup (statisch, ohne Funktionalität)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+  body { background:#3c3c3c; color:#eee; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+  /* Titelleiste */
+  .titlebar { background:#2d2d2d; padding:6px 10px; font-size:13px; display:flex; justify-content:space-between; }
+  .titlebar .winbtns span { margin-left:8px; cursor:default; opacity:.8; }
+  /* Menüleiste */
+  .menubar { background:#f0f0f0; color:#222; display:flex; padding:0 4px; font-size:13px; user-select:none; }
+  .menu { position:relative; }
+  .menu > button { background:none; border:none; padding:5px 10px; font-size:13px; cursor:default; }
+  .menu > button:hover, .menu.open > button { background:#0078d7; color:#fff; }
+  .dropdown { display:none; position:absolute; top:100%; left:0; background:#f8f8f8; color:#222; min-width:240px;
+              box-shadow:2px 4px 10px rgba(0,0,0,.4); z-index:100; border:1px solid #ccc; }
+  .menu.open .dropdown { display:block; }
+  .dropdown a { display:block; padding:5px 12px; font-size:13px; color:#222; text-decoration:none; white-space:nowrap; }
+  .dropdown a:hover { background:#0078d7; color:#fff; }
+  .dropdown .sep { height:1px; background:#ccc; margin:4px 0; }
+  .dropdown .sub { position:relative; }
+  .dropdown .sub > .flyout { display:none; position:absolute; left:100%; top:-6px; background:#f8f8f8; min-width:220px;
+              box-shadow:2px 4px 10px rgba(0,0,0,.4); border:1px solid #ccc; }
+  .dropdown .sub:hover > .flyout { display:block; }
+  .dropdown .sub > a::after { content:"›"; float:right; }
+  /* Menüband (Ribbon) */
+  .ribbon { background:#f5f5f5; color:#222; border-bottom:1px solid #ccc; }
+  .ribbon-tabs { display:flex; gap:2px; padding:4px 8px 0; }
+  .ribbon-tab { padding:4px 14px; font-size:13px; background:#e3e3e3; border:1px solid #ccc; border-bottom:none; border-radius:4px 4px 0 0; }
+  .ribbon-tab.active { background:#fff; font-weight:600; }
+  .ribbon-body { display:flex; gap:14px; padding:8px; background:#fff; min-height:86px; }
+  .ribbon-group { border-right:1px solid #ddd; padding-right:14px; }
+  .ribbon-group h4 { font-size:11px; color:#666; font-weight:600; margin-bottom:4px; text-align:center; }
+  .ribbon-group .btns { display:flex; gap:6px; }
+  .ribbon-group .btns span { font-size:12px; background:#f0f0f0; border:1px solid #ccc; border-radius:3px; padding:4px 8px; white-space:nowrap; }
+  /* Arbeitsfläche */
+  .workspace { flex:1; display:flex; overflow:hidden; }
+  .sidepanel { width:260px; background:#f0f0f0; color:#222; border-right:1px solid #bbb; padding:8px; font-size:12px; overflow:auto; }
+  .sidepanel h3 { font-size:13px; margin-bottom:6px; border-bottom:1px solid #ccc; padding-bottom:4px; }
+  .sidepanel .field { margin-bottom:6px; }
+  .sidepanel label { display:block; color:#555; }
+  .sidepanel input { width:100%; padding:3px 5px; border:1px solid #aaa; }
+  .canvas { flex:1; position:relative; background:linear-gradient(135deg,#8fa8c8 0%,#5f7ba0 100%); }
+  .canvas .hint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; opacity:.7; font-size:14px; }
+  /* Statusleiste */
+  .statusbar { background:#007acc; color:#fff; font-size:12px; padding:3px 10px; display:flex; gap:20px; }
+  .note { position:fixed; right:10px; bottom:26px; background:#fff8c5; color:#333; border:1px solid #d4b106; padding:6px 10px; font-size:12px; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <span>Palette CAD – Mockup (statisch)</span>
+  <span class="winbtns"><span>–</span><span>▢</span><span>✕</span></span>
+</div>
+
+<nav class="menubar" id="menubar">
+  <div class="menu"><button>Datei</button><div class="dropdown">
+    <a>Neu</a><a>Öffnen…</a><a>Speichern</a><a>Speichern unter…</a><a>Projekte importieren…</a>
+    <div class="sep"></div>
+    <div class="sub"><a>Importieren</a><div class="flyout"><a>DXF / DWG…</a><a>2D DXF übertragen…</a><a>IFC-Projekte…</a><a>VRML…</a><a>PDF…</a><a>ACIS…</a></div></div>
+    <div class="sub"><a>Export</a><div class="flyout"><a>2D-Export…</a><a>3D-Export…</a><a>Bild speichern…</a><a>Panorama speichern…</a><a>Film erzeugen…</a><a>Panorama per E-Mail…</a></div></div>
+    <div class="sep"></div>
+    <a>Drucken…</a><a>Druckvorschau</a>
+    <div class="sep"></div>
+    <div class="sub"><a>Zuletzt geöffnete Planungen</a><div class="flyout"><a>(max. 8 Einträge)</a></div></div>
+    <div class="sep"></div>
+    <a>Programmeinstellungen…</a>
+    <div class="sep"></div>
+    <a>Beenden</a>
+  </div></div>
+
+  <div class="menu"><button>Bearbeiten</button><div class="dropdown">
+    <a>Rückgängig</a><a>Wiederholen</a>
+    <div class="sep"></div>
+    <a>Ausschneiden</a><a>Kopieren</a><a>Einfügen</a><a>Löschen</a>
+    <div class="sep"></div>
+    <a>Alles auswählen</a><a>Auswahl aufheben</a>
+    <div class="sep"></div>
+    <a>Verschieben</a><a>Rotieren</a><a>Spiegeln</a><a>Strecken</a><a>Größe ändern</a><a>Schneiden</a><a>Sägen</a><a>Ausrichten</a>
+    <div class="sep"></div>
+    <a>Intelligenz starten</a><a>Intelligenz entfernen</a>
+    <a>Objektdaten…</a>
+  </div></div>
+
+  <div class="menu"><button>Ansicht</button><div class="dropdown">
+    <a>Axonometrie</a><a>Grundriss / 2D Planung</a><a>2D Schnitte</a><a>Perspektive</a>
+    <div class="sep"></div>
+    <a>Kamera einstellen…</a><a>Kameraflug</a>
+    <div class="sep"></div>
+    <a>Tageslicht…</a>
+    <a>Beleuchtung</a><a>Beleuchtungsanalyse…</a>
+    <div class="sep"></div>
+    <div class="sub"><a>Bild</a><div class="flyout"><a>Licht (Helligkeit, Lichthärte)</a><a>Bildfilter</a><a>Tiefenunschärfe</a><a>Hintergrund…</a></div></div>
+    <div class="sub"><a>Darstellungsart</a><div class="flyout"><a>Farbig mit Kanten</a><a>Fotorealistik</a><a>Highend Fotorealistik</a><a>Aquarell</a><a>Marker</a></div></div>
+    <div class="sep"></div>
+    <a>Arbeitsbereiche…</a><a>Objektliste</a>
+  </div></div>
+
+  <div class="menu"><button>Einfügen</button><div class="dropdown">
+    <a>Objekte aus lokalen Katalogen laden…</a>
+    <div class="sub"><a>Licht</a><div class="flyout"><a>Licht rundum</a><a>Indirektes Licht</a><a>Strahler</a><a>Leuchtstoffröhre</a><a>LED</a><a>Lichtband</a><a>Linienlicht</a><a>Tageslicht…</a></div></div>
+    <div class="sep"></div>
+    <a>Schreinerplatte</a><a>Standardkorpus</a>
+    <div class="sub"><a>Intelligente Objekte</a><div class="flyout"><a>Wände…</a><a>Boden / Decke</a><a>Dachschrägen</a><a>Treppe</a><a>Einbauobjekte…</a></div></div>
+    <a>3D-Linie</a><a>3D-Text</a><a>Profil</a><a>Extrusion</a>
+  </div></div>
+
+  <div class="menu"><button>Kataloge</button><div class="dropdown">
+    <a>Objektkataloge…</a><a>Materialkataloge…</a><a>Online Materialkataloge…</a><a>Sanitärkataloge (ARGE)…</a>
+    <div class="sep"></div>
+    <a>Katalog-Download</a><a>Katalog-Info</a><a>Katalog-Update Manager…</a><a>Modellwechsel…</a>
+    <div class="sep"></div>
+    <a>Suche in lokalen Katalogen…</a>
+  </div></div>
+
+  <div class="menu"><button>Holztechnik</button><div class="dropdown">
+    <div class="sub"><a>Einfügen</a><div class="flyout"><a>Schreinerplatte</a><a>Standardkorpus</a><a>Hersteller-Importe…</a></div></div>
+    <div class="sub"><a>Werkzeuge</a><div class="flyout"><a>Plattenmanager</a><a>Plattenmaterial-Lager</a><a>Nummerieren</a><a>Verbinder</a><a>Variablen</a></div></div>
+    <a>Schifterchnitt</a><a>Konvertieren</a><a>Verschalen</a><a>Vorgabewerte…</a>
+    <div class="sep"></div>
+    <div class="sub"><a>Ausgabe</a><div class="flyout"><a>CAM-Übergabe / CNC-Export</a><a>Stückliste</a><a>Schnittstelle…</a><a>Verschnittoptimierung</a></div></div>
+    <a>Makros…</a>
+  </div></div>
+
+  <div class="menu"><button>Sanitär</button><div class="dropdown">
+    <a>ARGE-Kataloge…</a><a>Artikel der ARGE suchen…</a><a>Vorschaubilder Sanitär</a>
+  </div></div>
+
+  <div class="menu"><button>Fliesenleger</button><div class="dropdown">
+    <a>Verlegeflächen…</a><a>Bodenfliesen…</a><a>Verfliesen (Muster…)</a><a>Geschnittene Fliesen</a><a>Einstellungen Fliesen…</a>
+  </div></div>
+
+  <div class="menu"><button>Extras</button><div class="dropdown">
+    <a>Plattenmanager</a><a>Stückliste</a><a>Exposé</a><a>Auto-Exposé</a>
+    <div class="sep"></div>
+    <a>Einstellungen…</a>
+  </div></div>
+
+  <div class="menu"><button>Fenster</button><div class="dropdown">
+    <a>Überlappend</a><a>Nebeneinander</a><div class="sep"></div><a>Axonometrie</a><a>Grundriss</a><a>Perspektive</a>
+  </div></div>
+
+  <div class="menu"><button>Hilfe</button><div class="dropdown">
+    <a>Palette CAD Handbuch (online)</a><a>Kontextsensitive Hilfe (F1)</a>
+    <div class="sep"></div>
+    <a>Neuheiten</a><a>Palette Academy (E-Learning)</a>
+    <div class="sep"></div>
+    <a>Über Palette CAD…</a>
+  </div></div>
+</nav>
+
+<div class="ribbon">
+  <div class="ribbon-tabs">
+    <span class="ribbon-tab active">Planen</span><span class="ribbon-tab">Kataloge</span><span class="ribbon-tab">Präsentation</span><span class="ribbon-tab">2D Zeichnen</span><span class="ribbon-tab">Holztechnik</span><span class="ribbon-tab">Extras</span>
+  </div>
+  <div class="ribbon-body">
+    <div class="ribbon-group"><h4>Kataloge</h4><div class="btns"><span>Objektkatalog</span><span>Material</span></div></div>
+    <div class="ribbon-group"><h4>Planung</h4><div class="btns"><span>Neu</span><span>Öffnen</span><span>Speichern</span></div></div>
+    <div class="ribbon-group"><h4>Auswahl</h4><div class="btns"><span>Objektliste</span><span>Alles</span></div></div>
+    <div class="ribbon-group"><h4>Gruppe</h4><div class="btns"><span>Gruppieren</span></div></div>
+    <div class="ribbon-group"><h4>Ein-/Ausblenden</h4><div class="btns"><span>Einblenden</span><span>Ausblenden</span></div></div>
+    <div class="ribbon-group"><h4>Einfügen</h4><div class="btns"><span>Bearbeiten</span><span>2D Zeichen</span><span>Verlegen</span><span>Holztechnik</span><span>Extras</span></div></div>
+    <div class="ribbon-group"><h4>Objekt Editor</h4><div class="btns"><span>Objekt-Editor</span></div></div>
+    <div class="ribbon-group"><h4>Ansicht</h4><div class="btns"><span>Axonometrie</span><span>Grundriss</span><span>Kamera</span></div></div>
+    <div class="ribbon-group"><h4>Druckvorschau</h4><div class="btns"><span>Druck</span></div></div>
+    <div class="ribbon-group"><h4>Exposé</h4><div class="btns"><span>Exposé</span><span>Auto-Exposé</span></div></div>
+  </div>
+</div>
+
+<div class="workspace">
+  <aside class="sidepanel">
+    <h3>Einstellbereich (links)</h3>
+    <div class="field"><label>Objektname</label><input value="Schreinerplatte" readonly></div>
+    <div class="field"><label>Länge L</label><input value="800" readonly></div>
+    <div class="field"><label>Breite B</label><input value="600" readonly></div>
+    <div class="field"><label>Dicke D</label><input value="19" readonly></div>
+    <div class="field"><label>Material</label><input value="[STANDARDMATERIAL]" readonly></div>
+    <div class="field"><label>Werkstatt-Text</label><input value="—" readonly></div>
+  </aside>
+  <div class="canvas"><div class="hint">Planungsansicht (Axonometrie) — Mockup, keine Funktionalität</div></div>
+</div>
+
+<div class="statusbar">
+  <span>Bereit</span><span>Arbeitsbereich: 8000 × 6000 × 3000 mm</span><span>Maßeinheit: mm</span><span>Sprache: Deutsch (Deutschland)</span>
+</div>
+
+<div class="note">Statisches Mockup — Menüs öffnen per Klick, keine Funktionen hinterlegt. Struktur gemäß PaletteCAD-Online-Hilfe (Dok. 13/15 in der Backmann-KB).</div>
+
+<script>
+  // Nur Menü-Öffnen/Schließen — keine Anwendungslogik (Mockup ohne Funktionalität)
+  const menus = document.querySelectorAll('#menubar .menu');
+  menus.forEach(m => {
+    m.querySelector('button').addEventListener('click', e => {
+      e.stopPropagation();
+      const wasOpen = m.classList.contains('open');
+      menus.forEach(x => x.classList.remove('open'));
+      if (!wasOpen) m.classList.add('open');
+    });
+  });
+  document.addEventListener('click', () => menus.forEach(x => x.classList.remove('open')));
+</script>
+</body>
+</html>

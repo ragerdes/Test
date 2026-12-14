@@ -1,0 +1,42 @@
+================================================================================
+  PLANKOPF / TITELBLOCK — PaletteCAD Exposé-Textfeld-Vorlage
+  (generiert aus Screenshot: Twents Objekteinrichtungen, Glasmuseum Lette)
+  Variablen-Format in PaletteCAD: %VARIABLENNAME%   (%% = literales Prozent)
+================================================================================
+
+Projekt:	%PROJEKTNAME%		Auftrag Nr.:	%AUFTRAGSNR%
+Planinhalt:	%PLANINHALT%		Maßstab:	%MASSSTAB% (z. B. 1:100)
+Datum:	%DATUM%		Blatt Nr.:	%BLATTNR% (z. B. 1/1)
+gez.:	%GEZEICHNET%		Format:	%FORMAT% (z. B. A1)
+
+--------------------------------------------------------------------------------
+ÄNDERUNGEN
+--------------------------------------------------------------------------------
+Index	Datum	Änderung	gez.
+%REV_INDEX%	%REV_DATUM%	%REV_TEXT%	%REV_GEZ%
+(z. B.: A	13.05.2025	gemäß Besprechung, Abmessungen und Stückzahl	HH)
+
+--------------------------------------------------------------------------------
+%FIRMENNAME%	%FIRMENSTRASSE%	%FIRMENPLZORT%
+Tel.: %FIRMEN_TEL%	Fax: %FIRMEN_FAX%	E-Mail: %FIRMEN_MAIL%
+(z. B.: Twents Objekteinrichtungen, Alte Feldmark 39, Gescher,
+        02542/9510-0, 02542/951040, info@twents.de)
+--------------------------------------------------------------------------------
+
+ANWENDUNG IN PALETTECAD:
+1. Menü "Exposé" öffnen
+2. Schalter "Text" → neues Textfeld erstellen, auf dem Blatt positionieren
+3. Doppelklick ins Textfeld → Texteditor
+4. Diesen Text komplett markieren (Strg+A), kopieren (Strg+C)
+5. In PaletteCAD im Texteditor: Strg+V (oder Schalter "Zwischenablage" / "Einfügen aus Zwischenablage")
+6. Variablen-Platzhalter bleiben als %VARIABLE% stehen und werden beim
+   Ausgeben automatisch mit den Projektdaten gefüllt
+   (Projektdaten: Programmeinstellungen > Eingabe/Ausgabe > Firmendaten;
+    verfügbare Variablen: Schalter "Variablen" im Texteditor)
+7. Optional als Textbaustein (Snippet) speichern:
+   Text markieren → Schalter "Speichern" → Name vergeben
+   (Snippets liegen in PaletteCAD\Dat\Snippets)
+
+HINWEIS: Tabellen (z. B. Änderungen) per Zwischenablage aus Excel übernehmen —
+Spaltenaufteilung wird beim Erstellen festgelegt und vom Textfeld übernommen.
+================================================================================
